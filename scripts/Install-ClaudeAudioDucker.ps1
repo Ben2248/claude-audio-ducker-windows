@@ -16,7 +16,7 @@ try {
         $setup = $localSetup
     } else {
         if (-not $SetupUri) {
-            $SetupUri = 'https://github.com/Ben2248/claude-audio-ducker-windows/releases/latest/download/ClaudeAudioDuckerSetup.exe'
+            $SetupUri = 'https://github.com/UnsanitizedUser/claude-audio-ducker-windows/releases/latest/download/ClaudeAudioDuckerSetup.exe'
         }
         if (-not $SetupUri.IsAbsoluteUri -or $SetupUri.Scheme -ne 'https') {
             throw 'The setup download must use an absolute HTTPS URL.'

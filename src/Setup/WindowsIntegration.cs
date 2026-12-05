@@ -30,7 +30,7 @@ internal static class WindowsIntegration
         {
             key.SetValue("DisplayName", Setup.Product);
             key.SetValue("DisplayVersion", setup.GetName().Version.ToString(3));
-            key.SetValue("Publisher", "Ben2248");
+            key.SetValue("Publisher", "UnsanitizedUser");
             key.SetValue("DisplayIcon", application);
             key.SetValue("InstallLocation", directory);
             key.SetValue("UninstallString", "\"" + uninstaller + "\" --uninstall");

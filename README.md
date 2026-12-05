@@ -6,7 +6,7 @@ Turns down your music and videos while you talk to Claude, then turns them back 
 
 ## Installation
 
-1. Download **ClaudeAudioDuckerSetup.exe** from [Releases](https://github.com/Ben2248/claude-audio-ducker-windows/releases/latest).
+1. Download **ClaudeAudioDuckerSetup.exe** from [Releases](https://github.com/UnsanitizedUser/claude-audio-ducker-windows/releases/latest).
 2. Run it. That's it.
 
 If Windows shows a warning, click **More info > Run anyway**.
@@ -31,7 +31,7 @@ You can check it. Install the [GitHub CLI](https://cli.github.com/), run `gh aut
 then run this in the folder with your download:
 
 ```powershell
-gh attestation verify ClaudeAudioDuckerSetup.exe --repo Ben2248/claude-audio-ducker-windows
+gh attestation verify ClaudeAudioDuckerSetup.exe --repo UnsanitizedUser/claude-audio-ducker-windows
 ```
 
 **Verification succeeded** means the file was built by GitHub from this repository.
