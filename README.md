@@ -38,6 +38,12 @@ Download `Install-ClaudeAudioDucker.cmd` and `Install-ClaudeAudioDucker.ps1` to 
 Install-ClaudeAudioDucker.cmd
 ```
 
+## Updating and uninstalling
+
+Setup adds **Claude Audio Ducker** to the Start menu. Before you update or uninstall, right-click the tray icon and choose **Exit**.
+
+To update, run the newer setup. To uninstall, open Windows **Settings > Apps > Installed apps**, find Claude Audio Ducker, and choose **Uninstall**. This removes the app, its settings, the Start menu entry, and the startup entry. The .NET Desktop Runtime stays installed because other programs may use it.
+
 ## Verify your download
 
 Release files are built by [GitHub Actions](.github/workflows/release.yml) from a tagged commit. You can check this in two ways.
@@ -100,4 +106,6 @@ Start-Process -FilePath '.\dist\release\ClaudeAudioDuckerSetup.exe'
 
 To publish a release, push a tag such as `v1.0.0`. The release workflow builds the files, signs their provenance, and creates a draft release. Review and publish the draft; the download URLs above then become available. Do not replace its files with locally built ones.
 
-This is an independent project and is not affiliated with Anthropic.
+## License
+
+Released under the [MIT License](LICENSE). This is an independent project and is not affiliated with Anthropic.
