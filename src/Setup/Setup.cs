@@ -16,7 +16,7 @@ using Microsoft.Win32;
 
 internal static class Setup
 {
-    private const string Product = "Claude Audio Ducker";
+    internal const string Product = "Claude Audio Ducker";
     private const string AppFile = "ClaudeAudioDucker.exe";
     private const string RuntimeFeed = "https://builds.dotnet.microsoft.com/dotnet/release-metadata/10.0/releases.json";
 
@@ -25,11 +25,13 @@ internal static class Setup
     {
         bool quiet = args.Contains("--quiet");
         bool launch = !args.Contains("--no-launch");
-        if (args.Any(arg => arg != "--quiet" && arg != "--no-launch"))
+        bool uninstall = args.Contains("--uninstall");
+        if (args.Any(arg => arg != "--quiet" && arg != "--no-launch" && arg != "--uninstall"))
             return 2;
 
         try
         {
+            bool removeSelf = false;
             using (var mutex = new Mutex(false, @"Local\ClaudeAudioDucker.Setup"))
             {
                 if (!mutex.WaitOne(0))
@@ -37,13 +39,17 @@ internal static class Setup
 
                 try
                 {
-                    if (quiet)
+                    if (uninstall)
+                        removeSelf = Uninstall(InstallDirectory(), quiet);
+                    else if (quiet)
                         Install(InstallDirectory(), GetArchitecture(), launch, null);
                     else
                         RunWithProgress(launch);
                 }
                 finally { mutex.ReleaseMutex(); }
             }
+            if (removeSelf)
+                WindowsIntegration.RemoveRunningUninstaller(InstallDirectory());
             return 0;
         }
         catch (Exception error)
@@ -85,6 +91,19 @@ internal static class Setup
             if (failure != null)
                 throw failure;
         }
+    }
+
+    private static bool Uninstall(string directory, bool quiet)
+    {
+        if (!quiet && MessageBox.Show("Remove " + Product + " and its settings?", Product + " Setup",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            return false;
+
+        bool removeSelf = WindowsIntegration.Unregister(directory, Path.Combine(directory, AppFile));
+        if (!quiet)
+            MessageBox.Show(Product + " was removed.", Product + " Setup", MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+        return removeSelf;
     }
 
     private static string InstallDirectory()
@@ -129,6 +148,8 @@ internal static class Setup
             }
         }
         finally { File.Delete(staging); }
+
+        WindowsIntegration.Register(directory, destination);
 
         if (launch)
             Process.Start(new ProcessStartInfo(destination) { UseShellExecute = true, WorkingDirectory = directory });
