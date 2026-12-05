@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <!-- Same source and same SDK (see global.json) must produce byte-identical binaries. -->
+    <Deterministic>true</Deterministic>
+    <!-- Release only: mapping the source paths gets in the way of local debugging. -->
+    <ContinuousIntegrationBuild Condition="'$(Configuration)' == 'Release'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+</Project>
