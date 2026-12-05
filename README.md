@@ -2,12 +2,16 @@
 
 Keep your music playing while you talk to Claude. Claude Audio Ducker is a
 Windows tray app that turns down music, videos, and other apps while Claude
-Desktop uses your microphone. Once Claude releases the mic, your previous
+uses your microphone. Once Claude releases the mic, your previous
 volume levels fade back in.
+
+> **For both the Claude Desktop app and the Claude Code CLI on Windows.**
+> Other audio is lowered while either one uses your microphone, for example
+> during voice dictation (`/voice`) in the CLI. A CLI running inside WSL is not detected.
 
 ## Features
 
-- Automatically detects when Claude Desktop uses the microphone.
+- Automatically detects when the Claude Desktop app or the Claude Code CLI uses the microphone.
 - Lowers other apps individually and leaves Claude's volume alone.
 - Lets you set the reduction, a volume cap for other apps, and the fade duration.
 - Runs in the system tray and can start with Windows.
@@ -86,7 +90,7 @@ Right-click the icon in the Windows notification area and open **Settings** to a
 
 ## Compatibility
 
-The release targets Windows 11 on x64 and ARM64. The Core Audio and tray APIs used by the app are also present on Windows 10. Microsoft's .NET 10 support list covers specific Windows 10 LTSC and Enterprise versions. The audio path was tested on Windows 11 x64. The ARM64 build was compiled, and native ARM64 and Windows 10 runtime tests remain open. See [Microsoft's .NET requirements](https://learn.microsoft.com/en-us/dotnet/core/install/windows).
+The release targets Windows 11 on x64 and ARM64. The Core Audio and tray APIs used by the app are also present on Windows 10. Microsoft's .NET 10 support list covers specific Windows 10 LTSC and Enterprise versions. The audio path was tested on Windows 11 x64. CLI support relies on the CLI running natively as `claude.exe` and recording from that process; it has not been tested separately. The ARM64 build was compiled, and native ARM64 and Windows 10 runtime tests remain open. See [Microsoft's .NET requirements](https://learn.microsoft.com/en-us/dotnet/core/install/windows).
 
 The app detects active Windows capture sessions owned by `Claude.exe` without opening the microphone itself. It controls per-app playback in the shared Windows mixer. Exclusive-mode output and ambiguous cross-process sessions are outside its scope. A forced exit or a disconnected audio device can leave an affected mixer level lowered.
 
