@@ -90,7 +90,7 @@ Right-click the icon in the Windows notification area and open **Settings** to a
 
 ## Compatibility
 
-The release targets Windows 11 on x64 and ARM64. The Core Audio and tray APIs used by the app are also present on Windows 10. Microsoft's .NET 10 support list covers specific Windows 10 LTSC and Enterprise versions. The audio path was tested on Windows 11 x64. CLI support relies on the CLI running natively as `claude.exe` and recording from that process; it has not been tested separately. The ARM64 build was compiled, and native ARM64 and Windows 10 runtime tests remain open. See [Microsoft's .NET requirements](https://learn.microsoft.com/en-us/dotnet/core/install/windows).
+The release targets Windows 11 on x64 and ARM64. The Core Audio and tray APIs used by the app are also present on Windows 10. Microsoft's .NET 10 support list covers specific Windows 10 LTSC and Enterprise versions. The audio path was tested on Windows 11 x64 with the Claude Desktop app and the Claude Code CLI. CLI support requires the CLI to run natively on Windows as `claude.exe`. The ARM64 build was compiled, and native ARM64 and Windows 10 runtime tests remain open. See [Microsoft's .NET requirements](https://learn.microsoft.com/en-us/dotnet/core/install/windows).
 
 The app detects active Windows capture sessions owned by `Claude.exe` without opening the microphone itself. It controls per-app playback in the shared Windows mixer. Exclusive-mode output and ambiguous cross-process sessions are outside its scope. A forced exit or a disconnected audio device can leave an affected mixer level lowered.
 
