@@ -12,6 +12,8 @@ Turns down your music and videos while you talk to Claude, then turns them back 
 If Windows shows a warning, click **More info > Run anyway**.
 You need Windows 11. Setup installs anything else that is missing.
 
+The app runs without administrator rights. Setup only asks for them if it has to install Microsoft's .NET runtime.
+
 ## Usage
 
 The app sits in the notification area next to the clock. Right-click its icon to:
