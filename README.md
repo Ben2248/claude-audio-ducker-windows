@@ -18,6 +18,7 @@ The app runs without administrator rights. Setup only asks for them if it has to
 
 The app sits in the notification area next to the clock. Right-click its icon to:
 
+- switch on the beta option to also lower the volume while Claude reads aloud
 - change how much the volume is lowered
 - start it with Windows
 - exit it
