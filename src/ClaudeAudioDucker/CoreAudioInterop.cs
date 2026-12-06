@@ -94,6 +94,12 @@ internal interface ISessionVolume
     [PreserveSig] int GetMasterVolume(out float level);
 }
 
+[ComImport, Guid("C02216F6-8C67-4B5B-9D00-D008E73E0064"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+internal interface ISessionMeter
+{
+    [PreserveSig] int GetPeakValue(out float peak);
+}
+
 // The remaining interfaces are implemented by this app and called by Windows (IMMNotificationClient,
 // IAudioSessionNotification and IAudioSessionEvents).
 [ComImport, Guid("7991EEC9-7E89-4D85-8390-6C703CEC60C0"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]

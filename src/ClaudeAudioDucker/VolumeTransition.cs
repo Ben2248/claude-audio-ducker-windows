@@ -1,7 +1,7 @@
 namespace ClaudeAudioDucker;
 
 internal sealed record Options(bool Enabled = true, int Reduction = 70, int FadeMilliseconds = 350,
-    int MaximumVolume = 100)
+    int MaximumVolume = 100, bool DuckForSpeech = false)
 {
     public PlaybackLimit Limit => new((100 - Reduction) / 100f, MaximumVolume / 100f);
 }

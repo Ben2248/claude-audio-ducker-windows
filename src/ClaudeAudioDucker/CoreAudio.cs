@@ -293,6 +293,7 @@ internal sealed class AudioSession : IDisposable
 {
     // Marks our own volume changes.
     public static readonly Guid VolumeEventContext = new("2DF7F0F6-0564-4254-954A-AC3995B539C6");
+    private const float SilencePeak = 0.0001f; // -80 dB
 
     private readonly IBaseSessionControl reference;
     private readonly ISessionControl control;
@@ -334,6 +335,10 @@ internal sealed class AudioSession : IDisposable
     public int GetProcessId(out uint processId) => control.GetProcessId(out processId);
     public bool IsSystemSounds => control.IsSystemSoundsSession() == 0;
     public ISessionVolume? Volume => reference as ISessionVolume;
+
+    // An active stream may carry nothing but silence. Only the level tells, and Windows has no event for it.
+    public bool IsAudible => reference is ISessionMeter meter && meter.GetPeakValue(out float peak) >= 0 &&
+        peak > SilencePeak;
 
     public void MarkLost() => lost = true;
 
