@@ -1,16 +1,17 @@
 name: Release
 
 on:
-  push:
-    tags: ['v*']
+  release:
+    types: [published]   # releases and pre-releases
 
 permissions:
-  contents: write      # create the draft release
+  contents: write      # upload the release files
   id-token: write      # sign the build provenance
   attestations: write  # store the build provenance
 
 jobs:
   release:
+    if: startsWith(github.event.release.tag_name, 'v')
     runs-on: windows-2025
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,8 +41,9 @@ jobs:
             src/ClaudeAudioDucker/obj/setup-payloads/x64/ClaudeAudioDucker.exe
             src/ClaudeAudioDucker/obj/setup-payloads/arm64/ClaudeAudioDucker.exe
 
-      - name: Create draft release
+      - name: Upload release files
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/release/* --draft --verify-tag --generate-notes
+        # --clobber lets a re-run replace files from a partial upload.
+        run: gh release upload "$GITHUB_REF_NAME" dist/release/* --clobber
